@@ -1,7 +1,9 @@
 {
   "name": "dirhp",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "dirhp skill bridge for spatial-semantic reasoning over live Rhino documents.",
+  "homepage": "https://dirhp.io",
+  "repository": "https://github.com/JovinLim/dirhp",
   "author": {
     "name": "dirhp"
   },
@@ -16,7 +18,7 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "dirhp",
-    "shortDescription": "Spatial-semantic dirhp tools and Rhino playbooks.",
+    "shortDescription": "Spatial-semantic Rhino tools",
     "longDescription": "Connects Codex to a running dirhp backend, exposing dirhp spatial-semantic reasoning tools, modeling playbooks, and in-Rhino human-in-the-loop prompts over MCP.",
     "developerName": "dirhp",
     "category": "Productivity",
@@ -25,11 +27,17 @@
       "MCP",
       "Design"
     ],
+    "websiteURL": "https://dirhp.io",
+    "supportURL": "https://dirhp.io/help",
+    "privacyPolicyURL": "https://api.dirhp.io/privacy",
+    "termsOfServiceURL": "https://api.dirhp.io/terms/pilot",
     "defaultPrompt": [
       "List active dirhp Rhino sessions.",
       "Help me inspect this Rhino model.",
       "Have me select an object in Rhino."
     ],
-    "brandColor": "#2563EB"
+    "brandColor": "#2563EB",
+    "logo": "./.claude-plugin/icon.png",
+    "composerIcon": "./.claude-plugin/icon.png"
   }
 }
