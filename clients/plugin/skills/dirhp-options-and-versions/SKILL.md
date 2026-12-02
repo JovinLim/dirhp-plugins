@@ -8,7 +8,7 @@ description: Create and focus dirhp options; save, load, tag, restore, and compa
 Model: every loaded copy is editable for workspace editors (viewers' copies are not); focus selects
 the default authoring target. Unsaved edits stay until Update or a save. Any document can edit an option at any version. First save wins.
 
-1. Find the workspace/option with `dirhp_get_workspace` and `dirhp_find_options`; reuse existing records.
+1. Find the workspace/option with `dirhp_get_workspace` and `dirhp_find_options` (matches option names and version tags); reuse existing records.
    Saved-only browsing needs no Rhino. For live changes reuse the session or call `orient_me`;
    ask for the file name or dirhp panel session label only if absent or ambiguous.
 2. Choose the requested action:
