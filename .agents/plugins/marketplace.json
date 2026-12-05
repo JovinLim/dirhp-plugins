@@ -8,7 +8,7 @@
       "name": "dirhp",
       "source": {
         "source": "local",
-        "path": "./clients/plugin"
+        "path": "./clients/plugin-openai"
       },
       "policy": {
         "installation": "AVAILABLE",

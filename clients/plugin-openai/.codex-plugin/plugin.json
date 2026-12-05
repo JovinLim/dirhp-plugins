@@ -1,0 +1,50 @@
+{
+  "name": "dirhp",
+  "version": "0.1.10",
+  "description": "Connects ChatGPT and Codex to Rhino 8 models: query structured data, measure, annotate, and edit geometry in an option, with versions you can tag, load, restore, compare, and browse without Rhino.",
+  "homepage": "https://dirhp.io",
+  "repository": "https://github.com/JovinLim/dirhp",
+  "author": {
+    "name": "dirhp"
+  },
+  "keywords": [
+    "rhino",
+    "architecture",
+    "mcp",
+    "spatial",
+    "design-intelligence"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "dirhp",
+    "shortDescription": "Rhino 8 design versions & data",
+    "longDescription": "dirhp connects ChatGPT and Codex to Rhino 8 models. With the dirhp Rhino plugin open, you can query the model as structured data, measure, annotate, and create or edit geometry in an option. Saved versions can be tagged, loaded, restored and compared, and browsed without Rhino. Destructive tools are marked so the assistant asks first. You need a dirhp account, plus Rhino 8 on Windows or Mac for live work.",
+    "developerName": "dirhp",
+    "category": "Creativity",
+    "capabilities": [
+      "Interactive",
+      "MCP",
+      "Design"
+    ],
+    "websiteURL": "https://dirhp.io",
+    "supportURL": "https://dirhp.io/help",
+    "privacyPolicyURL": "https://api.dirhp.io/privacy",
+    "termsOfServiceURL": "https://api.dirhp.io/terms/pilot",
+    "defaultPrompt": [
+      "List active dirhp Rhino sessions.",
+      "Help me inspect this Rhino model.",
+      "Have me select an object in Rhino."
+    ],
+    "brandColor": "#2563EB",
+    "logo": "./.claude-plugin/icon.png",
+    "composerIcon": "./.claude-plugin/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "publication": {
+        "release_notes": "0.1.8: OpenAI directory listing. Declares ChatGPT's CIMD client (https://chatgpt.com/oauth/client.json) as a provided OAuth public client (tokenEndpointAuthMethod none) with resource https://api.dirhp.io/mcp. Category Creativity. Listing copy names ChatGPT and Codex."
+      }
+    }
+  }
+}

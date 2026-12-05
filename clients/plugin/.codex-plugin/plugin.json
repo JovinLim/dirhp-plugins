@@ -1,6 +1,6 @@
 {
   "name": "dirhp",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "description": "Connects ChatGPT and Codex to Rhino 8 models: query structured data, measure, annotate, and edit geometry in an option, with versions you can tag, load, restore, compare, and browse without Rhino.",
   "homepage": "https://dirhp.io",
   "repository": "https://github.com/JovinLim/dirhp",
