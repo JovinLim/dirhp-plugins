@@ -35,5 +35,8 @@ description: Find, count, filter, and relate existing dirhp records and properti
 
 Calls are stateless; retain graph-scoped IDs or filters as CTEs. Chain steps as CTEs in one
 `dirhp_query`. Unadopted Rhino objects require `dirhp_query_object_history`.
+Version properties of named saved versions (energy, cost) are the `records` table; join on `version_id` (guide `graph-sql`, "Tables"). Across a whole workspace, use `dirhp_find_versions_by_properties` (a name finds it alone and in any set; a path, `Cost › Structure`, in that set only).
+Objects across every saved version (door blocks with Fire rating > 2 h anywhere): `dirhp_find_names`, then `dirhp_find_objects` (guide `metadata`, "Objects in saved versions"); `in_versions.where: "file"` with `session_id` searches the copies loaded here as they are now, unsaved edits included. `dirhp_query` reads one graph.
+Each name has one type, Text or Number with a unit (`type` in `dirhp_find_names`); a User Text key is Text, so `less`/`more` on it are refused `not_a_number`. Ask the designer before an Owner or Editor changes it with `dirhp_set_property_type` (guide `metadata`, "Property types"); never parse values yourself.
 For missing tool contracts use `dirhp_discover_tools`; gateway calls put `session_id` on `dirhp_invoke`.
 Only for unsupported details/errors, use `dirhp_get_guide("graph-sql", sections=["Errors"])` (guide `graph-sql`) or `query=`; not a prerequisite.
