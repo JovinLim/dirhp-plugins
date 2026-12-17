@@ -1,0 +1,6 @@
+interface:
+  display_name: "dirhp Connection"
+  short_description: "No Rhino file connected, or Rhino not reached"
+  default_prompt: "Use $dirhp-connection for this dirhp task: No Rhino file connected, or Rhino not reached."
+policy:
+  allow_implicit_invocation: true

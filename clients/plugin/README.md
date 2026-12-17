@@ -1,6 +1,6 @@
 # dirhp plugin
 
-Skills and a connector that let ChatGPT, Codex, and Claude read and edit Rhino 8 models through dirhp. dirhp turns a Rhino document into a spatial-semantic graph (objects, properties, relations, intents) that the assistant can query, measure, annotate and change, with saved versions and options you can load, compare and restore.
+Skills and a connector that let ChatGPT, Codex, and Claude read and edit Rhino 8 models through dirhp. dirhp turns a Rhino document into a graph (objects, properties, relations) that the assistant can query, measure, annotate and change, with saved versions and options you can load, compare and restore.
 
 ## Requirements
 
@@ -42,16 +42,15 @@ The first time the assistant connects, a browser window opens for OAuth. Sign in
 
 ## Skills
 
-- `dirhp-graph-query`: read-only SQL over model records and properties.
-- `dirhp-semantic-framework`: create and edit intents, properties, relations and representations.
-- `dirhp-geometry-authoring`: create, edit or adopt Rhino geometry in an option.
-- `dirhp-design-composition`: nested components; place, update and remove version occurrences.
 - `dirhp-options-and-versions`: options; save, load, tag, restore and compare versions.
-- `dirhp-recipes`: reusable recipes and policies for parameters and regeneration.
-- `dirhp-measurement`: dimensions, distances, clearances, clashes and spacing.
-- `dirhp-annotations`: dimensions, labels, leaders and witness curves.
-- `dirhp-review-views`: plan and section views, image capture, isolating designs.
-- `dirhp-troubleshooting`: recover a dropped dirhp connection.
+- `dirhp-geometry`: make or change Rhino geometry in an option.
+- `dirhp-measurement`: sizes, distances, clearances and clashes.
+- `dirhp-model-questions`: find, count and filter in the model.
+- `dirhp-views`: show changes, show some copies, save a view, capture the viewport.
+- `dirhp-conflicts`: merge, update and save conflicts.
+- `dirhp-grasshopper`: save, read, compare and merge Grasshopper definitions.
+- `dirhp-grasshopper-canvas`: add, wire and set Grasshopper components; script components.
+- `dirhp-connection`: no Rhino file connected, or Rhino not reached.
 
 ## Privacy, terms, support
 

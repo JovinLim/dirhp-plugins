@@ -1,0 +1,6 @@
+interface:
+  display_name: "dirhp Geometry"
+  short_description: "Make or change Rhino geometry in an option"
+  default_prompt: "Use $dirhp-geometry for this dirhp task: Make or change Rhino geometry in an option."
+policy:
+  allow_implicit_invocation: true

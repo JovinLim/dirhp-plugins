@@ -1,0 +1,6 @@
+interface:
+  display_name: "dirhp Model Questions"
+  short_description: "Find, count and filter in the model"
+  default_prompt: "Use $dirhp-model-questions for this dirhp task: Find, count and filter in the model."
+policy:
+  allow_implicit_invocation: true

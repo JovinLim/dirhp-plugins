@@ -1,6 +1,6 @@
 interface:
-  display_name: "dirhp Options and Versions"
-  short_description: "Manage design options and saved history"
-  default_prompt: "Use $dirhp-options-and-versions to manage the options and saved states for this design."
+  display_name: "dirhp Options And Versions"
+  short_description: "Options and versions"
+  default_prompt: "Use $dirhp-options-and-versions for this dirhp task: Options and versions."
 policy:
   allow_implicit_invocation: true

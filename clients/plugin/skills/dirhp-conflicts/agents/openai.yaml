@@ -1,0 +1,6 @@
+interface:
+  display_name: "dirhp Conflicts"
+  short_description: "Conflicts in a merge, an update or a save"
+  default_prompt: "Use $dirhp-conflicts for this dirhp task: Conflicts in a merge, an update or a save."
+policy:
+  allow_implicit_invocation: true

@@ -6,7 +6,7 @@ the connector-only fallback for when plugin install is unavailable: add the remo
 **custom connector**. There is nothing to build here — this directory is the instructions.
 
 A connector gets no skills. Everything they would have taught is served by the backend instead: the
-MCP server's own instructions and the direct `dirhp_get_guide` tool.
+MCP server's own instructions and the `dirhp_get` tool, which reads guides (`dirhp://docs/<name>`).
 
 ## Requirements
 
@@ -35,18 +35,14 @@ routing pinned in a Project as well, paste this:
 ```
 This project talks to a live Rhino document through the dirhp connector.
 
-Before working in a Rhino document, call orient_me. If several documents are connected, call
-list_active_sessions and ask me which file; for same-named files ask for the session label shown in
-the dirhp panel. If none is present, ask me to open the dirhp panel in Rhino and click Login. No connection is needed to browse saved
-workspaces and options.
+Before working in a Rhino document, call dirhp_orient. If several documents are open, ask me which file and
+pass it as `document`; for same-named files ask for the session label shown in the dirhp panel. If none is
+connected, ask me to open the dirhp panel in Rhino and click Login. No connection is needed to browse saved
+options and versions (dirhp_find).
 
-Before authoring, measuring, annotating, or composing a recipe or policy, search with dirhp_get_guide(query=...)
-and read the relevant guide with dirhp_get_guide — the conventions, refusal codes and safety gates live
-there, not in the tool schemas. Fetch design-logic before attaching a recipe.
-
-Most tools are discovered rather than listed: dirhp_discover_tools() for categories,
-dirhp_discover_tools(category) for an index, dirhp_discover_tools(names=[...]) for contracts, then
-dirhp_invoke(tool_name, session_id, arguments) to call one.
+Before a job, read its guide with dirhp_get id="dirhp://docs/<name>" (names are in the server instructions;
+an unknown name returns the list). The conventions, refusal codes and safety gates live there, not in the
+tool schemas.
 
 Ask me factual and approval questions in chat — I need to look at Rhino before answering review questions.
 ```

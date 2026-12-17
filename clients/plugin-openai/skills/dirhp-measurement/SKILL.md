@@ -1,30 +1,30 @@
 ---
 name: dirhp-measurement
-description: Obtain dimensions, distances, clearances, clashes, and spacing from live or saved dirhp geometry.
+description: >-
+  Sizes, distances, clearances and clashes. Use when: The designer asks for a size, a distance, a
+  clearance, a clash or the spacing of an array. Triggers: measure, how far, how big, clearance,
+  clash, spacing, how tall.
 ---
 
-# Measure dirhp geometry
+# Sizes, distances, clearances and clashes
 
-1. Select operands and state. Omitted `scope` reads current focus including unsaved edits;
-   `{"version_id":...}` reads that version; `{"option_id":...}` reads its latest version;
-   add `"state":"staging"` for live capture. Do not save merely to measure.
-2. Choose the measurement and load detail only when needed:
-   - Size: `dirhp_get_extents(target=..., frame=...)`. Read returned axes, `frame`, and
-     `frame_unavailable`; magnitude order (`major/median/minor`) does not identify height.
-   - Pair clearance or repeated spacing: [pairs and spacing](references/pairs-and-spacing.md).
-   - Every clashing pair: [batch clashes](references/batch-clashes.md).
-   - Several objects match the name (`count` > 1) in a read: [measure each candidate](references/measure-candidates.md).
-   - Undeclared geometry, reference operands, or thickness keys:
-     [representations](references/representations.md); inspect `dirhp_list_representations`.
-3. Check `source`, `fidelity`, `reading_fidelity`, `reliable`, refusals, and fallback warnings.
-   Use `accuracy="kernel"` for tolerance decisions requiring exact authored surfaces.
-   Hidden objects remain measurable; visible-only work needs `visibility.display_eligible` filtering.
-4. Report value, units, state, frame/convention, and material limits. For clashes include `relation`:
-   negative clearance means overlap/containment. Planar or bbox-only intersections can return
-   `touching` at zero; this does not prove clearance. An overlap magnitude is not a move vector.
-   Measure before numeric edits and remeasure after them; measurement alone authorizes no edit.
+- The designer asks how big an object is, how far apart two objects are, whether two objects clash, or how even an array is.
+- You need a number to check a change you made.
 
-Use `dirhp-annotations` to display a reading. Backend recipe measurements use `measure.node_extents@1`,
-`measure.extents@1`, `measure.pair@1`, or `measure.series@1`; they have no kernel accuracy or
-`width_keys`. Discover missing contracts in a batch. For refusal recovery not covered by the selected reference use
-`dirhp_get_guide("measuring-operations", sections=["Refusal codes"])` (guide `measuring-operations`).
+Not for: counting or listing objects (guide `model-questions`); showing what changed (guide `views`). Do not measure with Rhino Python: it cannot read saved versions and it skips the checks of `dirhp_measure`.
+
+First steps:
+
+1. Name the objects. Saved objects have `obj_` ids: `dirhp_find {"kind": "object", "text": "Canopy beam"}`. If a name matches several objects, the reply lists all of them: ask the designer which one. Name geometry that no saved version holds by its Rhino id.
+2. Pick the question. Size: `dirhp_measure {"kind": "size", "objects": ["obj_9c1e.12"]}`. Distance or clearance between two: `dirhp_measure {"kind": "distance", "objects": ["obj_9c1e.12"], "to": "obj_9c1e.40"}` (`distance` is the default). Spacing of three or more in a row: `dirhp_measure {"kind": "spacing", "objects": ["obj_9c1e.20", "obj_9c1e.21", "obj_9c1e.22"]}`.
+3. Pick the state. An `obj_` id is read in the saved version that the id names. To read another version, pass `version`. Do not save a copy only to measure it.
+
+Full steps and reference: `dirhp_get {"id": "dirhp://docs/measurement"}`.
+
+Rules:
+
+- Choose in a conflict as the designer's request implies, name each choice, and ask when unsure.
+- Save after each finished change, unasked, unless told not to.
+- Delete only when the designer asks.
+
+If no dirhp tools are listed, dirhp is not connected here: tell the designer to check the dirhp connector (and the dirhp panel in Rhino, Login), then stop. Do not do the job by other means.

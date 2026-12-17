@@ -1,0 +1,6 @@
+interface:
+  display_name: "dirhp Views"
+  short_description: "Show changes, show some copies, save a view, capture the viewport"
+  default_prompt: "Use $dirhp-views for this dirhp task: Show changes, show some copies, save a view, capture the viewport."
+policy:
+  allow_implicit_invocation: true
